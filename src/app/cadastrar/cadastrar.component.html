@@ -7,31 +7,31 @@
                     <h1 class="text-center">Cadastro</h1>
                     <div class="form-group">
                         <label for="nome">Nome</label>
-                        <input type="text" class="form-control" name="nome" id="nome" placeholder="Seu nome">
+                        <input [(ngModel)]="user.nome " type="text" class="form-control" name="nome" id="nome" placeholder="Seu nome">
                     </div>
                     <div class="form-group">
                         <label for="usuario">Usuário</label>
-                        <input type="text" class="form-control" name="usuario" id="nome" placeholder="Seu usuario">
+                        <input [(ngModel)]="user.usuario" type="text" class="form-control" name="usuario" id="usuario" placeholder="Seu usuário">
                     </div>
 
                     <div class="form-group">
                         <label for="foto">Link da Foto</label>
-                        <input type="text" class="form-control" name="foto" id="foto" placeholder="Sua foto">
+                        <input [(ngModel)]="user.foto"  type="text" class="form-control" name="foto" id="foto" placeholder="Sua foto">
                     </div>
 
                     <div class="form-group">
                         <label for="senha">Senha</label>
-                        <input type="password" class="form-control" name="senha" id="senha" placeholder="Sua Senha">
+                        <input [(ngModel)]="user.senha" type="password" class="form-control" name="senha" id="senha" placeholder="Sua Senha">
                     </div>
 
                     <div class="form-group">
                         <label for="confirmSenha">Confirmar Senha</label>
-                        <input type="password" class="form-control" name="confirmSenha" id="confirmSenha" placeholder="Confirmar Senha">
+                        <input (input)="confirmSenha($event)"type="password" class="form-control" name="confirmSenha" id="confirmSenha" placeholder="Confirmar Senha">
                     </div>
 
                     <div class="form-group">
                         <label for="tipo">Tipo de Usuario</label>
-                        <select name="tipo" id="tipo" class="form-control">
+                        <select (change)= "tipoUser($event)" name="tipo" id="tipo" class="form-control">
                             <option>Selecione um tipo de usuário</option>
                             <option value="normal">Normal</option>
                             <option value="adm">Administrador</option>
@@ -39,8 +39,8 @@
                     </div>
 
                     <div class="d-flex justify-content-center">
-                        <button type="submit" class="btn btn-danger mr-4">Cancelar</button>
-                        <button type="submit" class="btn btn-success">Cadastrar</button>
+                        <button routerLink="/entrar" type="submit" class="btn btn-danger mr-4">Cancelar</button>
+                        <button (click)="cadastrar()" type="submit" class="btn btn-success">Cadastrar</button>
                     </div>
 
 
