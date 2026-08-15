@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService } from '../service/auth.service';
 import { UserLogin } from '../model/UserLogin';
-import { User } from '../model/User';
+import { AuthService } from '../service/auth.service';
+import { Route, Router } from '@angular/router';
 import { environment } from 'src/environments/environment.prod';
+
 
 @Component({
   selector: 'app-entrar',
@@ -16,29 +16,27 @@ export class EntrarComponent implements OnInit {
   constructor(
     private auth: AuthService,
     private router: Router
-
-
   ) { }
 
   ngOnInit() {
-    window.scroll (0,0)
+    window.scroll(0,0)
   }
+
   entrar(){
     this.auth.entrar(this.userLogin).subscribe((resp: UserLogin)=>{
-      this.userLogin = resp 
+      this.userLogin=resp
 
       environment.foto = this.userLogin.foto
       environment.id = this.userLogin.id
       environment.nome = this.userLogin.nome
       environment.Token = this.userLogin.token
 
-    }, erro => {
+      this.router.navigate(['/inicio'])
+    }, erro=>{
       if (erro.status == 500){
-        alert('Usuario ou senhha estão incorretos!!!')
+        alert('Usuario ou senha estão incorretos!!!')
       }
     })
-        
-      }
+  }
 
-    }
-  
+}
