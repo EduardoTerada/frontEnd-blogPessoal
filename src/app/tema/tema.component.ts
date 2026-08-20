@@ -24,6 +24,7 @@ export class TemaComponent implements OnInit {
     window.scroll(0,0)
     if(environment.Token == '')
       this.router.navigate(['/entrar'])
+    return
     this.findAllTema()
   }
   findAllTema(){
