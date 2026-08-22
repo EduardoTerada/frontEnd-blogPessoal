@@ -25,7 +25,7 @@ export class TemaDeleteComponent implements OnInit {
       this.router.navigate(['/entrar'])
     }
     this.idTema=this.route.snapshot.params['id']
-    this.findByIdTema(this.idTema)
+    this.findbyIdTema(this.idTema)
   }
   findbyIdTema(id:number){
     this.temaService.getByIdTema(id).subscribe((resp:Tema)=>{
