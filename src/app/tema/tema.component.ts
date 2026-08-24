@@ -10,34 +10,44 @@ import { TemaService } from '../service/tema.service';
   styleUrls: ['./tema.component.css']
 })
 export class TemaComponent implements OnInit {
-  tema: Tema = new Tema()
-  listaTemas: Tema[]
 
+  tema: Tema = new Tema();
+  listaTemas: Tema[];
 
   constructor(
-    private router:Router,
+    private router: Router,
     private temaService: TemaService
-    
   ) { }
 
   ngOnInit() {
-    window.scroll(0,0)
-    if(environment.Token == '')
-      this.router.navigate(['/entrar'])
-    return
-    this.findAllTema()
+    window.scroll(0, 0);
+
+    if (environment.Token == '' || environment.Token == null) {
+      alert('Sua sessão expirou, faça o login novamente.');
+      this.router.navigate(['/entrar']);
+      return;
+    }
+
+    this.findAllTema();
   }
-  findAllTema(){
-    this.temaService.getAllTema().subscribe((resp:Tema[])=>{
-      this.listaTemas = resp
-    })
+
+  findAllTema() {
+    this.temaService.getAllTema().subscribe((resp: Tema[]) => {
+      this.listaTemas = resp;
+    });
   }
-  cadastrar(){
-    this.temaService.postTema(this.tema).subscribe((resp:Tema)=>{
-      this.tema = resp
-      alert('Tema cadastrado com sucesso!!!')
-      this.tema = new Tema()
-      this.findAllTema()
-    })
-}
+
+  cadastrar() {
+    if (this.tema.descricao == null || this.tema.descricao.trim() == '') {
+      alert('Preencha a descrição do tema!');
+      return;
+    }
+
+    this.temaService.postTema(this.tema).subscribe((resp: Tema) => {
+      this.tema = resp;
+      alert('Tema cadastrado com sucesso!');
+      this.findAllTema();
+      this.tema = new Tema();
+    });
+  }
 }

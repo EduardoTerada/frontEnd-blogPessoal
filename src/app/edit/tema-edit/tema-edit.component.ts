@@ -10,7 +10,8 @@ import { TemaService } from 'src/app/service/tema.service';
   styleUrls: ['./tema-edit.component.css']
 })
 export class TemaEditComponent implements OnInit {
-  tema:Tema = new Tema()
+
+  tema: Tema = new Tema();
 
   constructor(
     private temaService: TemaService,
@@ -19,23 +20,29 @@ export class TemaEditComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    if(environment.Token ==''){
-            this.router.navigate(['/entrar'])
+    
+    if (environment.Token == '' || environment.Token == null) {
+      alert('Sua seção expirou, faça o login novamente.');
+      this.router.navigate(['/entrar']);
+      return;
     }
-    let id = this.route.snapshot.params['id']
-    this.findByIdTema(id)
-  }
-  findByIdTema(id: number){
-    this.temaService.getByIdTema(id).subscribe((resp: Tema)=>{
-      this.tema = resp
-    })
+
   
-}
-atualizar(){
-  this.temaService.putTema(this.tema).subscribe((resp: Tema)=>{
-    this.tema = resp
-    alert('Tema atualizado com sucesso!')
-    this.router.navigate(['/tema'])
-  })
-}
+    let id = Number(this.route.snapshot.params['id']);
+    this.findByIdTema(id);
+  }
+
+  findByIdTema(id: number) {
+    this.temaService.getByIdTema(id).subscribe((resp: Tema) => {
+      this.tema = resp;
+    });
+  }
+
+  atualizar() {
+    this.temaService.putTema(this.tema).subscribe((resp: Tema) => {
+      this.tema = resp;
+      alert('Tema atualizado com sucesso!');
+      this.router.navigate(['/tema']);
+    });
+  }
 }
