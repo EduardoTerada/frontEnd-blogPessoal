@@ -20,6 +20,9 @@ export class AuthService {
     cadastrar(user:User):Observable <User>{
       return this.http.post<User>('http://localhost:8088/usuario/cadastrar',user)
     }
+    getByIdUser(id: number):Observable<User>{
+      return this.http.get<User>('http://localhost:8088/usuario/${id}')
+    }
     logado(){
       let ok:boolean=false
       if(environment.Token !=""){
