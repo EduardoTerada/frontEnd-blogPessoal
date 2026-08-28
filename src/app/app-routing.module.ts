@@ -11,6 +11,7 @@ import { TemaEditComponent } from './edit/tema-edit/tema-edit.component';
 
 
 
+
 const routes: Routes = [
 {path:"entrar", component:EntrarComponent},
 {path:"cadastrar",component:CadastrarComponent},
@@ -18,7 +19,9 @@ const routes: Routes = [
 {path:"inicio",component: InicioComponent},
 {path:"tema",component: TemaComponent},
 {path:"tema-delete/:id",component:TemaDeleteComponent},
-{path:"tema-edit/:id",component:TemaEditComponent}
+{path:"tema-edit/:id",component:TemaEditComponent},
+
+
 
 
 

@@ -22,13 +22,28 @@
         <li class="nav-item">
         </li>
       </ul>
+
       <ul class="navbar-nav ml-auto d-flex align-items-center">
-        <li>
-            <a class="m-0 font-weight-bold text-white fs-16"> Sair
-                <i class="fa fa-sign-out" aria-hidden="true"> </i>
-            </a>
-        </li>
-      </ul>
+    <li class="nav-item">
+        <a href="#" id="btnLogout" onclick="fazerLogout(event)" class="m-0 font-weight-bold text-white fs-16">
+            Sair 
+            <i class="fa fa-sign-out" aria-hidden="true"></i>
+        </a>
+    </li>
+</ul>
+
+<script>
+function fazerLogout(event) {
+    event.preventDefault(); // Evita o recarregamento da página
+    
+    // 1. Limpa os dados armazenados no navegador (exemplo: JWT token)
+    localStorage.removeItem('token');
+    sessionStorage.clear();
+    
+    // 2. Redireciona para a página de login
+    window.location.href = '/login.html';
+}
+</script>
     </div>
   </div>
 </nav>
