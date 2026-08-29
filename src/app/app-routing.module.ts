@@ -6,6 +6,9 @@ import { InicioComponent } from './inicio/inicio.component';
 import { TemaComponent } from './tema/tema.component';
 import { TemaDeleteComponent } from './delete/tema-delete/tema-delete.component';
 import { TemaEditComponent } from './edit/tema-edit/tema-edit.component';
+import { Postagem } from './model/Postagem';
+import { PostagemDeleteComponent } from './delete/postagem-delete/postagem-delete.component';
+import { PostagemEditComponent } from './edit/postagem-edit/postagem-edit.component';
 
 
 
@@ -20,10 +23,8 @@ const routes: Routes = [
 {path:"tema",component: TemaComponent},
 {path:"tema-delete/:id",component:TemaDeleteComponent},
 {path:"tema-edit/:id",component:TemaEditComponent},
-
-
-
-
+{path:"postagem-edit/:id" ,component:PostagemEditComponent},
+{path:"postagem-delete/:id", component:PostagemDeleteComponent}
 
 ];
 
