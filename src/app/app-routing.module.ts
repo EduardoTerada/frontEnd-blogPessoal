@@ -24,7 +24,8 @@ const routes: Routes = [
 {path:"tema-delete/:id",component:TemaDeleteComponent},
 {path:"tema-edit/:id",component:TemaEditComponent},
 {path:"postagem-edit/:id" ,component:PostagemEditComponent},
-{path:"postagem-delete/:id", component:PostagemDeleteComponent}
+{path:"postagem-delete/:id", component:PostagemDeleteComponent},
+
 
 ];
 

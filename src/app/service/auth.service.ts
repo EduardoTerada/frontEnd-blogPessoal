@@ -11,23 +11,27 @@ import { environment } from 'src/environments/environment.prod';
 export class AuthService {
 
   constructor(
-    private http:HttpClient
+    private http: HttpClient
   ) { }
-    entrar ( userLogin:UserLogin ):Observable <UserLogin>{
-      return this.http.post<UserLogin>('http://localhost:8088/usuario/logar',userLogin)
-    }
 
-    cadastrar(user:User):Observable <User>{
-      return this.http.post<User>('http://localhost:8088/usuario/cadastrar',user)
-    }
-    getByIdUser(id: number):Observable<User>{
-      return this.http.get<User>('http://localhost:8088/usuario/${id}')
-    }
-    logado(){
-      let ok:boolean=false
-      if(environment.Token !=""){
-        ok = true
-      }
-      return ok
-    }
+  entrar(userLogin: UserLogin): Observable<UserLogin> {
+    return this.http.post<UserLogin>('http://localhost:8088/usuario/logar', userLogin);
   }
+
+  cadastrar(user: User): Observable<User> {
+    return this.http.post<User>('http://localhost:8088/usuario/cadastrar', user);
+  }
+
+  getByIdUser(id: number): Observable<User> {
+    // Usando crases corretamente aqui:
+    return this.http.get<User>(`http://localhost:8088/usuario/${id}`);
+  }
+
+  logado() {
+    let ok: boolean = false;
+    if (environment.Token != '') {
+      ok = true;
+    }
+    return ok;
+  }
+}

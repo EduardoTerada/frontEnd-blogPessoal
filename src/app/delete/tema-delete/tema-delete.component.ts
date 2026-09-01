@@ -11,8 +11,8 @@ import { TemaService } from 'src/app/service/tema.service';
 })
 export class TemaDeleteComponent implements OnInit {
 
-  tema: Tema = new Tema()
-  idTema:number
+  tema: Tema = new Tema();
+  idTema:number;
 
   constructor(
     private temaService: TemaService,
@@ -22,7 +22,7 @@ export class TemaDeleteComponent implements OnInit {
 
   ngOnInit() {
     if(environment.Token ==''){
-      this.router.navigate(['/entrar'])
+      this.router.navigate(['/entrar']);
     }
     this.idTema=this.route.snapshot.params['id']
     this.findbyIdTema(this.idTema)

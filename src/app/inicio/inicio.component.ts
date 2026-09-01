@@ -39,6 +39,9 @@ export class InicioComponent implements OnInit {
 
     this.getAllTemas()
     this.getAllPostagens()
+    
+    // Atualiza o ID e chama a busca de forma segura
+    this.idUser = environment.id
     this.findByIdUser()
   }
 
@@ -58,12 +61,14 @@ export class InicioComponent implements OnInit {
     this.postagemService.getAllPostagens().subscribe((resp: Postagem[]) => {
       this.listaPostagens = resp
     })
-  } // <--- O método getAllPostagens termina aqui!
+  }
 
   findByIdUser() {
-    this.authService.getByIdUser(this.idUser).subscribe((resp: User) => {
-      this.user = resp
-    })
+    if (this.idUser != 0 && this.idUser != undefined) {
+      this.authService.getByIdUser(this.idUser).subscribe((resp: User) => {
+        this.user = resp
+      })
+    }
   }
 
   publicar() {

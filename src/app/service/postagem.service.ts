@@ -27,4 +27,10 @@ export class PostagemService {
   postPostagem(postagem: Postagem): Observable<Postagem> {
     return this.http.post<Postagem>('http://localhost:8088/postagem', postagem, this.token);
   }
+  deletePostagem(id: number){
+    return this.http.delete(`http://localhost:8088/postagem/${id}` ,this.token)
+  }
+  putPostagem(postagem: Postagem): Observable<Postagem>{
+    return this.http.put<Postagem>('http://localhost:8088/postagem', postagem, this.token)
+  }
 }
