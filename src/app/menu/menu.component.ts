@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { environment } from 'src/environments/environment.prod';
 
 @Component({
   selector: 'app-menu',
@@ -7,9 +9,27 @@ import { Component, OnInit } from '@angular/core';
 })
 export class MenuComponent implements OnInit {
 
-  constructor() { }
+  // Variáveis puxando direto do environment
+  nome = environment.nome;
+  foto = environment.foto;
+  id = environment.id;
 
-  ngOnInit(): void {
+  constructor(
+    private router: Router // Injeção corrigida aqui dentro corretamente
+  ) { }
+
+  ngOnInit() {
+    window.scroll(0, 0);
+  }
+
+  sair() {
+    // É uma boa prática limpar o environment ANTES de navegar para a tela de login
+    environment.Token = '';
+    environment.nome = '';
+    environment.foto = '';
+    environment.id = 0;
+
+    this.router.navigate(['/entrar']);
   }
 
 }
