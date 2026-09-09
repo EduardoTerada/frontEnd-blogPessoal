@@ -17,7 +17,7 @@ export class AlertasComponent implements OnInit {
 
   ngOnInit() {
   }
-    onclose(){
+    onClose(){
       this.modal.hide()
     }
   
